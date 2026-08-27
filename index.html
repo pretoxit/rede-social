@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones do FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="app-container">
+
+        <!-- BARRA LATERAL (MENU) -->
+        <aside class="sidebar">
+            <h1 class="logo">Instagram</h1>
+            <ul class="nav-links">
+                <li class="active" onclick="switchTab('feed')"><i class="fa-solid fa-house"></i> <span>Início</span></li>
+                <li onclick="openNewPostModal()"><i class="fa-regular fa-square-plus"></i> <span>Criar</span></li>
+                <li onclick="switchTab('messages')"><i class="fa-regular fa-message"></i> <span>Mensagens</span></li>
+                <li onclick="switchTab('profile')"><i class="fa-regular fa-user"></i> <span>Perfil</span></li>
+            </ul>
+        </aside>
+
+        <!-- CONTEÚDO CENTRAL -->
+        <main class="main-content">
+
+            <!-- SEÇÃO DE FEED -->
+            <section id="feed-section" class="tab-section active">
+                <div class="stories-bar" id="storiesBar">
+                    <!-- Gerado via JS -->
+                </div>
+                <div class="posts-feed" id="postsFeed">
+                    <!-- Posts injetados via JS -->
+                </div>
+            </section>
+
+            <!-- SEÇÃO DE MENSAGENS (CHAT) -->
+            <section id="messages-section" class="tab-section">
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <h3>Mensagens</h3>
+                        <div class="chat-list" id="chatList">
+                            <!-- Contatos gerados via JS -->
+                        </div>
+                    </div>
+                    <div class="chat-window">
+                        <div class="chat-header" id="activeChatHeader">
+                            <span>Selecione uma conversa</span>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Mensagens injetadas via JS -->
+                        </div>
+                        <div class="chat-input-area" id="chatInputArea" style="display: none;">
+                            <input type="text" id="messageInput" placeholder="Envie sua mensagem...">
+                            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO DE PERFIL -->
+            <section id="profile-section" class="tab-section">
+                <div class="profile-header">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlDQla9Fnq2lKlQH6UiSbJbsCYNANOYRPGfrbmKsBPtBJ4aNZFQsCrwt0&s=10" alt="Perfil" class="profile-avatar">
+                    <div class="profile-info">
+                        <h2>João Pedro</h2>
+                        <div class="profile-stats">
+                            <span><strong id="userPostCount">0</strong> publicações</span>
+                            <span><strong>1.2k</strong> seguidores</span>
+                            <span><strong>340</strong> seguindo</span>
+                        </div>
+                        <p class="bio">Certo pelo certo</p>
+                    </div>
+                </div>
+                <div class="profile-grid" id="profileGrid">
+                    <!-- Fotos do usuário -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL DE CRIAR POST -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <h3>Criar Nova Publicação</h3>
+            <input type="text" id="postImageUrl" placeholder="URL da imagem (ex: https://...)">
+            <textarea id="postCaption" placeholder="Escreva uma legenda..."></textarea>
+            <div class="modal-buttons">
+                <button onclick="closeNewPostModal()" class="btn-cancel">Cancelar</button>
+                <button onclick="createNewPost()" class="btn-submit">Compartilhar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
